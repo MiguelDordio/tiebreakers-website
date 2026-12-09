@@ -13,7 +13,7 @@ OpenCourtHub integration is intentionally disabled by default. When the communit
 
 ## Search indexing
 
-The production hostname is `https://tiebreakers.pt/`. Vite copies `public/robots.txt` and `public/sitemap.xml` into `dist/` during builds. The sitemap lists the Portuguese homepage and `/en/`; English metadata is updated by the client when that route renders.
+The production hostname is `https://tiebreakers.pt/`. Vite copies `public/robots.txt` and `public/sitemap.xml` into `dist/` during builds. The sitemap lists the Portuguese homepage and `/en/`. Both languages have HTML entries with their own search metadata; `vite.config.js` includes both in the build so Workers can serve `/en/` directly.
 
 After deploying:
 
