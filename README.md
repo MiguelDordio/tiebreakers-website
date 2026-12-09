@@ -11,6 +11,12 @@ npm run dev
 
 OpenCourtHub integration is intentionally disabled by default. When the community and API contract are ready, copy `.env.example` to `.env.local`, set `VITE_OCH_USE_LIVE_API=true`, and add a browser-safe `och_pk_...` key. Never use an `och_sk_...` secret in this site.
 
+## Community and group rankings
+
+The ranking selector discovers public groups through `GET /leaderboard/scopes`. The community uses `GET /leaderboard?limit=10`; selecting a group adds the URL-encoded `group` query parameter. Season labels and the full-ranking link come from the selected response. Empty groups and failed requests display explicit states, and stale responses cannot overwrite a more recent selection. When scope discovery fails, the community ranking still loads with a message explaining group rankings are unavailable.
+
+Without live API configuration, the selector stays hidden and the ranking is labelled as a preview. Run the focused interaction checks with `node --test tests/ranking.test.js`.
+
 ## Search indexing
 
 The production hostname is `https://tiebreakers.pt/`. Vite copies `public/robots.txt` and `public/sitemap.xml` into `dist/` during builds. The sitemap lists the Portuguese homepage and `/en/`. Both languages have HTML entries with their own search metadata; `vite.config.js` includes both in the build so Workers can serve `/en/` directly.

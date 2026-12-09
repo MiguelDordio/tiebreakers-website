@@ -1,7 +1,8 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/space-grotesk';
 import './styles.css';
-import { getCompetitions, getLeaderboard } from './api/opencourthub.js';
+import { getCompetitions, getLeaderboard, getLeaderboardScopes } from './api/opencourthub.js';
+import { initRanking } from './components/ranking.js';
 
 const isEnglish = location.pathname.startsWith('/en');
 document.documentElement.lang = isEnglish ? 'en' : 'pt-PT';
@@ -63,7 +64,7 @@ document.querySelector('#app').innerHTML = `
     <section class="hero shell"><div class="hero-copy"><p class="eyebrow">${copy.eyebrow} <span>✦</span></p><h1>${multiline(copy.title)}</h1><p class="hero-intro">${copy.intro}</p></div><div class="hero-art" aria-label="Abstract padel court illustration"><div class="court court--back"></div><div class="court court--front"></div><div class="ball ball--one"></div><div class="ball ball--two"></div><div class="stamp">PLAY<br><b>MORE</b><br>TOGETHER</div><div class="hero-note">TIEBREAKERS<br><span>EST. 2024 · LISBOA</span></div></div></section>
     <section class="section community shell" id="community"><div class="section-label">01 / ${copy.nav[0]}</div><div class="community-grid"><div><h2>${multiline(copy.communityTitle)}</h2><p class="large-copy">${copy.communityBody}</p><a class="text-link" href="#how">${copy.howTitle.split('\n')[0]} ${icon('arrow')}</a></div><div class="stats">${copy.stats.map(([num, text]) => `<div class="stat"><strong>${num}</strong><span>${text}</span></div>`).join('')}</div></div></section>
     <section class="section games-section" id="games"><div class="shell"><div class="section-header"><div><div class="section-label">02 / ${copy.gamesEyebrow}</div><h2>${multiline(copy.gamesTitle)}</h2></div><p>${copy.gamesBody}</p></div><div class="games-grid" id="games-grid"><div class="state-panel">Loading OpenCourtHub…</div></div><div class="section-footer"><span>Powered by OpenCourtHub</span><a class="text-link" href="${OCH_URL}" target="_blank" rel="noopener">${copy.secondary} ${icon('arrow')}</a></div></div></section>
-    <section class="section ranking-section" id="ranking"><div class="shell ranking-grid"><div><div class="section-label">03 / ${copy.rankingEyebrow}</div><h2>${multiline(copy.rankingTitle)}</h2><p class="large-copy">${copy.rankingBody}</p><a class="button button--light" href="${OCH_URL}" target="_blank" rel="noopener">${copy.rankingLink} ${icon('arrow')}</a></div><div class="ranking-card" id="ranking-card"><div class="state-panel">Loading OpenCourtHub…</div></div></div></section>
+    <section class="section ranking-section" id="ranking"><div class="shell ranking-grid"><div><div class="section-label">03 / ${copy.rankingEyebrow}</div><h2>${multiline(copy.rankingTitle)}</h2><p class="large-copy">${copy.rankingBody}</p><div class="ranking-scope" id="ranking-scope-control" hidden><label for="ranking-scope">${isEnglish ? 'Choose leaderboard' : 'Escolher ranking'}</label><span><select id="ranking-scope"></select></span></div><a class="button button--light" id="ranking-link" href="${OCH_URL}" target="_blank" rel="noopener">${copy.rankingLink}</a></div><div class="ranking-card" id="ranking-card" aria-live="polite" aria-busy="true"><div class="state-panel">${isEnglish ? 'Loading leaderboard…' : 'A carregar ranking…'}</div></div></div></section>
     <section class="section how-section" id="how"><div class="shell"><div class="section-header"><div><div class="section-label">04 / ${copy.howEyebrow}</div><h2>${multiline(copy.howTitle)}</h2></div></div><div class="steps">${copy.steps.map(([num,title,body]) => `<article class="step"><span class="step-num">${num}</span><span class="step-icon">${icon(num === '02' ? 'court' : 'bolt')}</span><h3>${title}</h3><p>${body}</p></article>`).join('')}</div></div></section>
     <section class="section rules-section" id="rules"><div class="shell"><div class="rules-intro"><div><div class="section-label">05 / ${rulesCopy.eyebrow}</div><h2>${multiline(rulesCopy.title)}</h2></div><p>${rulesCopy.intro}</p></div><div class="rules-grid">${rulesCopy.items.map(([num,title,body,note]) => `<details class="rule-card" ${num === '01' ? 'open' : ''}><summary><span class="rule-num">${num}</span><span><strong>${title}</strong><small>${body}</small></span><span class="rule-plus">+</span></summary><div class="rule-detail"><p>${note}</p></div></details>`).join('')}</div></div></section>
     <section class="section partners-section"><div class="shell"><div class="section-header"><div><div class="section-label">${partnersCopy.label}</div><h2>${multiline(partnersCopy.title)}</h2></div><p>${partnersCopy.body}</p></div><div class="partners-grid"><article class="partner-card"><span class="partner-initials">MP</span><strong>Masters Premium Padel</strong><small>OpenCourtHub</small></article><article class="partner-card"><span class="partner-initials">GI</span><strong>Grand Indoor Padel</strong><small>OpenCourtHub</small></article><article class="partner-card partner-card--pending"><span class="partner-initials">OP</span><strong>One Padel Club</strong><small>${partnersCopy.soon}</small></article><article class="partner-card partner-card--pending"><span class="partner-initials">DP</span><strong>Dream Padel Center</strong><small>${partnersCopy.soon}</small></article></div></div></section>
@@ -79,17 +80,20 @@ nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { men
 
 const locale = isEnglish ? 'en-GB' : 'pt-PT';
 const gamesGrid = document.querySelector('#games-grid');
-const rankingCard = document.querySelector('#ranking-card');
 
 function renderGames({ data, live }) {
   gamesGrid.innerHTML = `${data.map((game) => `<a class="game-card game-card--${game.tone}" href="${game.appUrl || OCH_URL}" target="_blank" rel="noopener"><div class="game-date"><strong>${game.day}</strong><span>${game.month}</span></div><div class="game-info"><span class="game-tag">${live ? 'OPENCOURTHUB' : 'PREVIEW'}</span><h3>${game.title}</h3><p>${game.meta || ''}</p></div><span class="game-spots">${game.spots || ''} ${icon('arrow')}</span></a>`).join('') || `<div class="state-panel">${isEnglish ? 'No upcoming games yet.' : 'Ainda não há jogos próximos.'}</div>`}`;
 }
 
-function renderRanking({ data }) {
-  rankingCard.innerHTML = `<div class="ranking-card-head"><span>THIS MONTH</span><span>POINTS</span></div>${data.map(([rank, name, points], i) => `<div class="rank-row ${i === 0 ? 'rank-row--top' : ''}"><strong>${rank}</strong><span class="avatar">${name.split(' ').map((word) => word[0]).join('')}</span><span class="rank-name">${name}</span><b>${points}</b></div>`).join('')}`;
-}
-
 Promise.all([
   getCompetitions(locale).then(renderGames).catch(() => { gamesGrid.innerHTML = `<div class="state-panel">${isEnglish ? 'OpenCourtHub games are temporarily unavailable.' : 'Os jogos OpenCourtHub estão temporariamente indisponíveis.'}</div>`; }),
-  getLeaderboard().then(renderRanking).catch(() => { rankingCard.innerHTML = `<div class="state-panel">${isEnglish ? 'The ranking is temporarily unavailable.' : 'O ranking está temporariamente indisponível.'}</div>`; })
+  initRanking({
+    card: document.querySelector('#ranking-card'),
+    select: document.querySelector('#ranking-scope'),
+    control: document.querySelector('#ranking-scope-control'),
+    link: document.querySelector('#ranking-link'),
+    getScopes: getLeaderboardScopes,
+    getRanking: getLeaderboard,
+    isEnglish,
+  }),
 ]);

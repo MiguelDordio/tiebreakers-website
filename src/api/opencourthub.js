@@ -49,9 +49,21 @@ export async function getCompetitions(locale = 'pt-PT') {
   return { data: events.map((event) => normalizeCompetition(event, locale)), live: true };
 }
 
-export async function getLeaderboard() {
+export async function getLeaderboardScopes() {
+  if (!configured) return [];
+  return request('/leaderboard/scopes');
+}
+
+export async function getLeaderboard(groupId = null) {
   if (!configured) { await sleep(120); return { data: fallbackRanking, live: false }; }
-  const data = await request('/leaderboard?limit=10');
+  const group = groupId ? `&group=${encodeURIComponent(groupId)}` : '';
+  const data = await request(`/leaderboard?limit=10${group}`);
   const entries = data.entries ?? data.content ?? data;
-  return { data: entries.map(normalizeRanking), live: true };
+  return {
+    data: entries.map(normalizeRanking),
+    live: true,
+    mode: data.mode,
+    seasonName: data.seasonName,
+    appUrl: data.appUrl,
+  };
 }
