@@ -15,6 +15,8 @@ OpenCourtHub integration is intentionally disabled by default. When the communit
 
 The header, footer, favicon and touch icon use `logoUrl` from `GET /community` after the remote image loads. The uploaded `public/community-logo.png` is the fallback and the static social-preview image. Static icons are declared in both language HTML entries so they are available before JavaScript or the API runs.
 
+The same community request populates the contact section and footer using `contacts.instagramUrl`, `email`, `phone`, `whatsapp`, `whatsappCommunityUrl`, and `facebookUrl`. Only supplied, valid destinations are displayed; email and telephone open the device handlers, while social links open in a new tab. WhatsApp actions can provide fallback URLs. Join buttons use `JOIN_CLUB` or `appUrl` from the community response. No third-party social embeds or tracking scripts are needed.
+
 The ranking selector discovers public groups through `GET /leaderboard/scopes`. The community uses `GET /leaderboard?limit=10`; selecting a group adds the URL-encoded `group` query parameter. Season labels and the full-ranking link come from the selected response. Empty groups and failed requests display explicit states, and stale responses cannot overwrite a more recent selection. When scope discovery fails, the community ranking still loads with a message explaining group rankings are unavailable.
 
 Without live API configuration, the selector stays hidden and the ranking is labelled as a preview. Run the focused interaction checks with `node --test tests/ranking.test.js`.

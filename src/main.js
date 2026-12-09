@@ -3,6 +3,7 @@ import '@fontsource-variable/space-grotesk';
 import './styles.css';
 import { getCommunity, getCompetitions, getLeaderboard, getLeaderboardScopes } from './api/opencourthub.js';
 import { initRanking } from './components/ranking.js';
+import { httpsUrl, renderContacts } from './components/contacts.js';
 
 const isEnglish = location.pathname.startsWith('/en');
 document.documentElement.lang = isEnglish ? 'en' : 'pt-PT';
@@ -69,9 +70,10 @@ document.querySelector('#app').innerHTML = `
     <section class="section how-section" id="how"><div class="shell"><div class="section-header"><div><div class="section-label">04 / ${copy.howEyebrow}</div><h2>${multiline(copy.howTitle)}</h2></div></div><div class="steps">${copy.steps.map(([num,title,body]) => `<article class="step"><span class="step-num">${num}</span><span class="step-icon">${icon(num === '02' ? 'court' : 'bolt')}</span><h3>${title}</h3><p>${body}</p></article>`).join('')}</div></div></section>
     <section class="section rules-section" id="rules"><div class="shell"><div class="rules-intro"><div><div class="section-label">05 / ${rulesCopy.eyebrow}</div><h2>${multiline(rulesCopy.title)}</h2></div><p>${rulesCopy.intro}</p></div><div class="rules-grid">${rulesCopy.items.map(([num,title,body,note]) => `<details class="rule-card" ${num === '01' ? 'open' : ''}><summary><span class="rule-num">${num}</span><span><strong>${title}</strong><small>${body}</small></span><span class="rule-plus">+</span></summary><div class="rule-detail"><p>${note}</p></div></details>`).join('')}</div></div></section>
     <section class="section partners-section"><div class="shell"><div class="section-header"><div><div class="section-label">${partnersCopy.label}</div><h2>${multiline(partnersCopy.title)}</h2></div><p>${partnersCopy.body}</p></div><div class="partners-grid"><article class="partner-card"><span class="partner-initials">MP</span><strong>Masters Premium Padel</strong><small>OpenCourtHub</small></article><article class="partner-card"><span class="partner-initials">GI</span><strong>Grand Indoor Padel</strong><small>OpenCourtHub</small></article><article class="partner-card partner-card--pending"><span class="partner-initials">OP</span><strong>One Padel Club</strong><small>${partnersCopy.soon}</small></article><article class="partner-card partner-card--pending"><span class="partner-initials">DP</span><strong>Dream Padel Center</strong><small>${partnersCopy.soon}</small></article></div></div></section>
+    <section class="section contacts-section" id="contacts" hidden><div class="shell"><div class="section-header"><div><div class="section-label">${isEnglish ? 'Keep in touch' : 'Estamos por aqui'}</div><h2>${isEnglish ? 'Off court.<br>Still connected.' : 'Fora do campo.<br>Sempre ligados.'}</h2></div><p>${isEnglish ? 'Follow the community, join the conversation or talk to the organisers before your next MIX.' : 'Segue a comunidade, entra na conversa ou fala com a organização antes do teu próximo MIX.'}</p></div><div class="contacts-grid" id="contacts-grid"></div></div></section>
     <section class="cta shell"><div class="cta-mark">✦</div><div><div class="section-label">TIEBREAKERS / OPEN COURT</div><h2>${multiline(copy.ctaTitle)}</h2></div><a class="button button--dark" href="${OCH_URL}" target="_blank" rel="noopener">${copy.cta} ${icon('arrow')}</a></section>
   </main>
-  <footer class="footer"><div class="shell footer-grid"><a class="wordmark" href="#top">${brandLogo}<span>TIEBREAKERS<small>PADEL COMMUNITY</small></span></a><p>${copy.footer}</p><div class="footer-links"><a href="${OCH_URL}" target="_blank" rel="noopener">OpenCourtHub</a><a href="#top">Instagram</a><a href="mailto:hello@tiebreakers.pt">hello@tiebreakers.pt</a></div></div><div class="shell footer-bottom"><span>© ${new Date().getFullYear()} Tiebreakers</span><span>Made for the next game <b>✦</b></span></div></footer>
+  <footer class="footer"><div class="shell footer-grid"><a class="wordmark" href="#top">${brandLogo}<span>TIEBREAKERS<small>PADEL COMMUNITY</small></span></a><p>${copy.footer}</p><div class="footer-links"><a href="${OCH_URL}" target="_blank" rel="noopener">OpenCourtHub</a><div class="footer-contacts" id="footer-contacts" hidden></div></div></div><div class="shell footer-bottom"><span>© ${new Date().getFullYear()} Tiebreakers</span><span>Made for the next game <b>✦</b></span></div></footer>
 `;
 
 const menu = document.querySelector('.menu-toggle');
@@ -82,9 +84,19 @@ nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { men
 const locale = isEnglish ? 'en-GB' : 'pt-PT';
 const gamesGrid = document.querySelector('#games-grid');
 
-async function loadCommunityLogo() {
+async function loadCommunity() {
   try {
     const community = await getCommunity();
+    if (!community) return;
+    renderContacts({
+      community,
+      section: document.querySelector('#contacts'),
+      grid: document.querySelector('#contacts-grid'),
+      footer: document.querySelector('#footer-contacts'),
+      isEnglish,
+    });
+    const join = httpsUrl(community.actions?.find((action) => action.type === 'JOIN_CLUB')?.url) || httpsUrl(community.appUrl);
+    if (join) document.querySelectorAll('.header-actions .button, .cta .button').forEach((link) => { link.href = join; });
     if (!community?.logoUrl) return;
     const url = new URL(community.logoUrl);
     if (url.protocol !== 'https:') return;
@@ -108,7 +120,7 @@ function renderGames({ data, live }) {
 }
 
 Promise.all([
-  loadCommunityLogo(),
+  loadCommunity(),
   getCompetitions(locale).then(renderGames).catch(() => { gamesGrid.innerHTML = `<div class="state-panel">${isEnglish ? 'OpenCourtHub games are temporarily unavailable.' : 'Os jogos OpenCourtHub estão temporariamente indisponíveis.'}</div>`; }),
   initRanking({
     card: document.querySelector('#ranking-card'),
