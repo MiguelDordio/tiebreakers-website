@@ -4,6 +4,17 @@ import './styles.css';
 import { getCompetitions, getLeaderboard } from './api/opencourthub.js';
 
 const isEnglish = location.pathname.startsWith('/en');
+document.documentElement.lang = isEnglish ? 'en' : 'pt-PT';
+if (isEnglish) {
+  const title = 'Tiebreakers — Social padel & King of the Court MIXs';
+  const description = 'A social padel community with individual King of the Court MIXs and changing partners. Discover upcoming games, rankings and Tiebreakers rules.';
+  document.title = title;
+  document.querySelector('meta[name="description"]').content = description;
+  document.querySelector('link[rel="canonical"]').href = 'https://tiebreakers.pt/en/';
+  document.querySelector('meta[property="og:title"]').content = title;
+  document.querySelector('meta[property="og:description"]').content = description;
+  document.querySelector('meta[property="og:url"]').content = 'https://tiebreakers.pt/en/';
+}
 const copy = isEnglish ? {
   nav: ['The community', 'Games', 'Ranking', 'How it works', 'Rules'], eyebrow: 'Social padel community', title: 'Rise and fall.\nPlay better.', intro: 'Tiebreakers is a social King of the Court community: individual MIXs, balanced pairings and a new challenge every round.', primary: 'Join the community', secondary: 'See upcoming games', communityTitle: 'Padel is better\ntogether.', communityBody: 'Tiebreakers brings the right people to the same court. The format is individual: pairs change, players move up and down, and every round gives you a fresh chance to climb.', stats: [['01', 'Individual King of the Court MIXs'], ['02', 'Pairings shaped by level'], ['03', 'A community that shows up']], gamesEyebrow: 'Next up', gamesTitle: 'Put yourself\nin the mix.', gamesBody: 'Open games, real players and a spot waiting for you.', rankingEyebrow: 'The leaderboard', rankingTitle: 'Play for the\nfun of it.', rankingBody: 'Keep an eye on the movers, the regulars and the names you will see again on court.', rankingLink: 'Open full ranking', howEyebrow: 'Simple by design', howTitle: 'Less organising.\nMore playing.', steps: [['01', 'Choose your level', 'Tell us how you play. We will help you find a game that feels right.'], ['02', 'Find your game', 'See what is happening next and reserve your place in OpenCourtHub.'], ['03', 'Show up and play', 'The rest happens on court. New faces, close points, one more game.']], ctaTitle: 'Your next game\nis closer than you think.', cta: 'Open OpenCourtHub', footer: 'Tiebreakers is a social padel community. Built for the next game.', language: 'PT'
 } : {
