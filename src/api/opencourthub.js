@@ -54,6 +54,11 @@ export async function getLeaderboardScopes() {
   return request('/leaderboard/scopes');
 }
 
+export async function getCommunity() {
+  if (!configured) return null;
+  return request('/community');
+}
+
 export async function getLeaderboard(groupId = null) {
   if (!configured) { await sleep(120); return { data: fallbackRanking, live: false }; }
   const group = groupId ? `&group=${encodeURIComponent(groupId)}` : '';

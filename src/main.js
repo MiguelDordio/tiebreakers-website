@@ -1,7 +1,7 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/space-grotesk';
 import './styles.css';
-import { getCompetitions, getLeaderboard, getLeaderboardScopes } from './api/opencourthub.js';
+import { getCommunity, getCompetitions, getLeaderboard, getLeaderboardScopes } from './api/opencourthub.js';
 import { initRanking } from './components/ranking.js';
 
 const isEnglish = location.pathname.startsWith('/en');
@@ -51,12 +51,13 @@ const rulesCopy = isEnglish ? {
 const partnersCopy = isEnglish ? { label: 'The community network', title: 'Four clubs.\nOne more game.', body: 'Tiebreakers brings players together across the clubs that make our community possible.', soon: 'Partner club' } : { label: 'A rede da comunidade', title: 'Quatro clubes.\nMais um jogo.', body: 'A Tiebreakers junta jogadores nos clubes que tornam esta comunidade possível.', soon: 'Clube parceiro' };
 
 const OCH_URL = 'https://opencourthub.com';
+const brandLogo = '<img class="community-logo" src="/community-logo.png" alt="" width="64" height="64">';
 const multiline = (value) => value.replaceAll('\n', '<br>');
 const icon = (name) => ({ arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>', bolt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-8 12h6l-1 8 8-12h-6z"/></svg>', court: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 4v16M3 12h18"/></svg>' }[name]);
 
 document.querySelector('#app').innerHTML = `
   <header class="header shell" id="top">
-    <a class="wordmark" href="#top" aria-label="Tiebreakers home"><span class="wordmark-mark">TB</span><span>TIEBREAKERS<small>PADEL COMMUNITY</small></span></a>
+    <a class="wordmark" href="#top" aria-label="Tiebreakers home">${brandLogo}<span>TIEBREAKERS<small>PADEL COMMUNITY</small></span></a>
     <nav class="nav" aria-label="Main navigation">${copy.nav.map((item, i) => `<a href="#${['community','games','ranking','how','rules'][i]}">${item}</a>`).join('')}</nav>
     <div class="header-actions"><a class="lang" href="${isEnglish ? '/' : '/en/'}">${copy.language}</a><a class="button button--small" href="${OCH_URL}" target="_blank" rel="noopener">${copy.primary}</a><button class="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
   </header>
@@ -70,7 +71,7 @@ document.querySelector('#app').innerHTML = `
     <section class="section partners-section"><div class="shell"><div class="section-header"><div><div class="section-label">${partnersCopy.label}</div><h2>${multiline(partnersCopy.title)}</h2></div><p>${partnersCopy.body}</p></div><div class="partners-grid"><article class="partner-card"><span class="partner-initials">MP</span><strong>Masters Premium Padel</strong><small>OpenCourtHub</small></article><article class="partner-card"><span class="partner-initials">GI</span><strong>Grand Indoor Padel</strong><small>OpenCourtHub</small></article><article class="partner-card partner-card--pending"><span class="partner-initials">OP</span><strong>One Padel Club</strong><small>${partnersCopy.soon}</small></article><article class="partner-card partner-card--pending"><span class="partner-initials">DP</span><strong>Dream Padel Center</strong><small>${partnersCopy.soon}</small></article></div></div></section>
     <section class="cta shell"><div class="cta-mark">✦</div><div><div class="section-label">TIEBREAKERS / OPEN COURT</div><h2>${multiline(copy.ctaTitle)}</h2></div><a class="button button--dark" href="${OCH_URL}" target="_blank" rel="noopener">${copy.cta} ${icon('arrow')}</a></section>
   </main>
-  <footer class="footer"><div class="shell footer-grid"><a class="wordmark" href="#top"><span class="wordmark-mark">TB</span><span>TIEBREAKERS<small>PADEL COMMUNITY</small></span></a><p>${copy.footer}</p><div class="footer-links"><a href="${OCH_URL}" target="_blank" rel="noopener">OpenCourtHub</a><a href="#top">Instagram</a><a href="mailto:hello@tiebreakers.pt">hello@tiebreakers.pt</a></div></div><div class="shell footer-bottom"><span>© ${new Date().getFullYear()} Tiebreakers</span><span>Made for the next game <b>✦</b></span></div></footer>
+  <footer class="footer"><div class="shell footer-grid"><a class="wordmark" href="#top">${brandLogo}<span>TIEBREAKERS<small>PADEL COMMUNITY</small></span></a><p>${copy.footer}</p><div class="footer-links"><a href="${OCH_URL}" target="_blank" rel="noopener">OpenCourtHub</a><a href="#top">Instagram</a><a href="mailto:hello@tiebreakers.pt">hello@tiebreakers.pt</a></div></div><div class="shell footer-bottom"><span>© ${new Date().getFullYear()} Tiebreakers</span><span>Made for the next game <b>✦</b></span></div></footer>
 `;
 
 const menu = document.querySelector('.menu-toggle');
@@ -81,11 +82,33 @@ nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { men
 const locale = isEnglish ? 'en-GB' : 'pt-PT';
 const gamesGrid = document.querySelector('#games-grid');
 
+async function loadCommunityLogo() {
+  try {
+    const community = await getCommunity();
+    if (!community?.logoUrl) return;
+    const url = new URL(community.logoUrl);
+    if (url.protocol !== 'https:') return;
+    // Keep the bundled branding until the API's logo has loaded successfully.
+    const image = new Image();
+    image.src = url.href;
+    await image.decode();
+    document.querySelectorAll('.community-logo').forEach((logo) => {
+      logo.onerror = () => { logo.onerror = null; logo.src = '/community-logo.png'; };
+      logo.src = url.href;
+    });
+    document.querySelector('link[rel="icon"]').href = url.href;
+    document.querySelector('link[rel="apple-touch-icon"]').href = url.href;
+  } catch {
+    // Static icons and the uploaded logo remain available without API access.
+  }
+}
+
 function renderGames({ data, live }) {
   gamesGrid.innerHTML = `${data.map((game) => `<a class="game-card game-card--${game.tone}" href="${game.appUrl || OCH_URL}" target="_blank" rel="noopener"><div class="game-date"><strong>${game.day}</strong><span>${game.month}</span></div><div class="game-info"><span class="game-tag">${live ? 'OPENCOURTHUB' : 'PREVIEW'}</span><h3>${game.title}</h3><p>${game.meta || ''}</p></div><span class="game-spots">${game.spots || ''} ${icon('arrow')}</span></a>`).join('') || `<div class="state-panel">${isEnglish ? 'No upcoming games yet.' : 'Ainda não há jogos próximos.'}</div>`}`;
 }
 
 Promise.all([
+  loadCommunityLogo(),
   getCompetitions(locale).then(renderGames).catch(() => { gamesGrid.innerHTML = `<div class="state-panel">${isEnglish ? 'OpenCourtHub games are temporarily unavailable.' : 'Os jogos OpenCourtHub estão temporariamente indisponíveis.'}</div>`; }),
   initRanking({
     card: document.querySelector('#ranking-card'),
