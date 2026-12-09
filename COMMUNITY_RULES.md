@@ -2,7 +2,7 @@
 
 ## Formato
 
-A Tiebreakers é uma comunidade social de padel focada em **King of the Court individual**, no formato MIX: as duplas vão mudando e os jogadores sobem e descem de campo de acordo com os resultados.
+A Tiebreakers é uma comunidade social de padel focada em **sobe e desce quebra de duplas**, no formato MIX individual: as duplas vão mudando e os jogadores sobem e descem de campo de acordo com os resultados.
 
 ## Apito e fim das partidas
 

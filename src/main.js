@@ -20,7 +20,19 @@ if (isEnglish) {
 const copy = isEnglish ? {
   nav: ['The community', 'Games', 'Ranking', 'How it works', 'Rules'], eyebrow: 'Social padel community', title: 'Rise and fall.\nPlay better.', intro: 'Tiebreakers is a social King of the Court community: individual MIXs, balanced pairings and a new challenge every round.', primary: 'Join the community', secondary: 'See upcoming games', communityTitle: 'Padel is better\ntogether.', communityBody: 'Tiebreakers brings the right people to the same court. The format is individual: pairs change, players move up and down, and every round gives you a fresh chance to climb.', stats: [['01', 'Individual King of the Court MIXs'], ['02', 'Pairings shaped by level'], ['03', 'A community that shows up']], gamesEyebrow: 'Next up', gamesTitle: 'Put yourself\nin the mix.', gamesBody: 'Open games, real players and a spot waiting for you.', rankingEyebrow: 'The leaderboard', rankingTitle: 'Play for the\nfun of it.', rankingBody: 'Keep an eye on the movers, the regulars and the names you will see again on court.', rankingLink: 'Open full ranking', howEyebrow: 'Simple by design', howTitle: 'Less organising.\nMore playing.', steps: [['01', 'Choose your level', 'Tell us how you play. We will help you find a game that feels right.'], ['02', 'Find your game', 'See what is happening next and reserve your place in OpenCourtHub.'], ['03', 'Show up and play', 'The rest happens on court. New faces, close points, one more game.']], ctaTitle: 'Your next game\nis closer than you think.', cta: 'Open OpenCourtHub', footer: 'Tiebreakers is a social padel community. Built for the next game.', language: 'PT'
 } : {
-  nav: ['A comunidade', 'Jogos', 'Ranking', 'Como funciona', 'Regras'], eyebrow: 'Comunidade social de padel', title: 'Sobe e desce.\nJoga melhor.', intro: 'A Tiebreakers é uma comunidade social de King of the Court: MIXs individuais, emparelhamentos equilibrados e um novo desafio em cada ronda.', primary: 'Entrar na comunidade', secondary: 'Ver próximos jogos', communityTitle: 'Padel joga-se\nmelhor em conjunto.', communityBody: 'A Tiebreakers junta as pessoas certas no mesmo campo. O formato é individual: as duplas mudam, os jogadores sobem e descem e cada ronda traz uma nova oportunidade para subir.', stats: [['01', 'MIXs individuais King of the Court'], ['02', 'Emparelhamentos por nível'], ['03', 'Uma comunidade que aparece']], gamesEyebrow: 'A seguir', gamesTitle: 'Entra\nno mix.', gamesBody: 'Jogos abertos, jogadores reais e um lugar à tua espera.', rankingEyebrow: 'O ranking', rankingTitle: 'Joga pelo\nprazer de jogar.', rankingBody: 'Vê quem está a subir, quem está sempre presente e os nomes que vais voltar a encontrar em campo.', rankingLink: 'Abrir ranking completo', howEyebrow: 'Simples por design', howTitle: 'Menos organização.\nMais jogo.', steps: [['01', 'Escolhe o teu nível', 'Diz-nos como jogas. Ajudamos-te a encontrar um jogo à tua medida.'], ['02', 'Encontra o teu jogo', 'Vê o que acontece a seguir e reserva o teu lugar no OpenCourtHub.'], ['03', 'Aparece e joga', 'O resto acontece no campo. Pessoas novas, pontos disputados, mais um jogo.']], ctaTitle: 'O teu próximo jogo\nestá mais perto do que pensas.', cta: 'Abrir OpenCourtHub', footer: 'Tiebreakers é uma comunidade social de padel. Feita para o próximo jogo.', language: 'EN'
+  nav: ['A comunidade', 'Jogos', 'Ranking', 'Como funciona', 'Regras'],
+  eyebrow: 'Comunidade social de padel',
+  title: 'Sobe e desce.\nQuebra de\nduplas.',
+  intro: 'A Tiebreakers é uma comunidade social de padel com MIXs individuais de sobe e desce quebra de duplas, emparelhamentos equilibrados e um novo desafio em cada ronda.',
+  primary: 'Entrar na comunidade', secondary: 'Ver próximos jogos',
+  communityTitle: 'Padel joga-se\nmelhor em conjunto.',
+  communityBody: 'A Tiebreakers junta as pessoas certas no mesmo campo. O formato é individual: as duplas mudam, os jogadores sobem e descem e cada ronda traz uma nova oportunidade para subir.',
+  stats: [['01', 'MIXs individuais de sobe e desce quebra de duplas'], ['02', 'Emparelhamentos por nível'], ['03', 'Uma comunidade que aparece']],
+  gamesEyebrow: 'A seguir', gamesTitle: 'Entra\nno mix.', gamesBody: 'Jogos abertos, jogadores reais e um lugar à tua espera.',
+  rankingEyebrow: 'O ranking', rankingTitle: 'Joga pelo\nprazer de jogar.', rankingBody: 'Vê quem está a subir, quem está sempre presente e os nomes que vais voltar a encontrar em campo.', rankingLink: 'Abrir ranking completo',
+  howEyebrow: 'Simples por design', howTitle: 'Menos organização.\nMais jogo.',
+  steps: [['01', 'Escolhe o teu nível', 'Diz-nos como jogas. Ajudamos-te a encontrar um jogo à tua medida.'], ['02', 'Encontra o teu jogo', 'Vê o que acontece a seguir e reserva o teu lugar no OpenCourtHub.'], ['03', 'Aparece e joga', 'O resto acontece no campo. Pessoas novas, pontos disputados, mais um jogo.']],
+  ctaTitle: 'O teu próximo jogo\nestá mais perto do que pensas.', cta: 'Abrir OpenCourtHub', footer: 'Tiebreakers é uma comunidade social de padel. Feita para o próximo jogo.', language: 'EN'
 };
 
 const rulesCopy = isEnglish ? {
@@ -38,7 +50,7 @@ const rulesCopy = isEnglish ? {
 } : {
   eyebrow: 'O playbook Tiebreakers',
   title: 'Conhece o jogo.\nAproveita o mix.',
-  intro: 'Os nossos MIXs King of the Court funcionam porque todos sabem o que acontece a seguir — do apito à classificação final.',
+  intro: 'Os nossos MIXs de sobe e desce quebra de duplas funcionam porque todos sabem o que acontece a seguir — do apito à classificação final.',
   items: [
     ['01', 'Apito e fim das partidas', 'O apito define o final. Com diferença de dois ou mais jogos, termina imediatamente; com diferença de um jogo, termina-se esse jogo. Os empates resolvem-se com ponto de ouro.', 'Joga de boa-fé: interrompe a bola em curso quando a regra indica fim imediato e não atrases o jogo seguinte para proteger um resultado.'],
     ['02', 'Emparelhamentos', 'O sorteio da primeira ronda usa o nível de cada jogador na app para criar partidas equilibradas. Jogadores novos começam no penúltimo ou último campo, conforme o nível dos inscritos.', 'Uma vez por mês, o sorteio é aleatório para promover o convívio e a evolução individual.'],
@@ -54,6 +66,7 @@ const partnersCopy = isEnglish ? { label: 'The community network', title: 'Four 
 const OCH_URL = 'https://opencourthub.com';
 const brandLogo = '<img class="community-logo" src="/community-logo.png" alt="" width="64" height="64">';
 const multiline = (value) => value.replaceAll('\n', '<br>');
+const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const icon = (name) => ({ arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>', bolt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-8 12h6l-1 8 8-12h-6z"/></svg>', court: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 4v16M3 12h18"/></svg>' }[name]);
 
 document.querySelector('#app').innerHTML = `
@@ -116,7 +129,7 @@ async function loadCommunity() {
 }
 
 function renderGames({ data, live }) {
-  gamesGrid.innerHTML = `${data.map((game) => `<a class="game-card game-card--${game.tone}" href="${game.appUrl || OCH_URL}" target="_blank" rel="noopener"><div class="game-date"><strong>${game.day}</strong><span>${game.month}</span></div><div class="game-info"><span class="game-tag">${live ? 'OPENCOURTHUB' : 'PREVIEW'}</span><h3>${game.title}</h3><p>${game.meta || ''}</p></div><span class="game-spots">${game.spots || ''} ${icon('arrow')}</span></a>`).join('') || `<div class="state-panel">${isEnglish ? 'No upcoming games yet.' : 'Ainda não há jogos próximos.'}</div>`}`;
+  gamesGrid.innerHTML = `${data.map((game) => `<a class="game-card game-card--${game.tone}" href="${escape(httpsUrl(game.appUrl) || OCH_URL)}" target="_blank" rel="noopener"><div class="game-date"><strong>${escape(game.day)}</strong><span>${escape(game.month)}</span></div><div class="game-info"><span class="game-tag">${live ? escape(game.format || 'OPENCOURTHUB') : 'PREVIEW'}</span><h3>${escape(game.title)}</h3><p>${escape(game.meta)}</p></div><span class="game-spots">${escape(game.spots)} ${icon('arrow')}</span></a>`).join('') || `<div class="state-panel">${isEnglish ? 'No upcoming games yet.' : 'Ainda não há jogos próximos.'}</div>`}`;
 }
 
 Promise.all([

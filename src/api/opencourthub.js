@@ -1,3 +1,5 @@
+import { normalizeCompetition } from './competitions.js';
+
 const env = import.meta.env ?? {};
 const baseUrl = env.VITE_OCH_PUBLIC_API_BASE || 'https://opencourthub.com/api/public/v1';
 const productionKey = env.VITE_OCH_PROD_PUBLISHABLE_KEY || env.VITE_OCH_PUBLISHABLE_KEY || '';
@@ -20,21 +22,6 @@ async function request(path) {
   const response = await fetch(`${baseUrl}${path}`, { headers: { 'X-Api-Key': publishableKey } });
   if (!response.ok) throw new Error(`opencourthub_${response.status}`);
   return response.json();
-}
-
-function normalizeCompetition(event, locale) {
-  const date = new Date(event.startDate);
-  const validDate = !Number.isNaN(date.getTime());
-  const number = (value) => value == null ? '—' : value;
-  return {
-    day: validDate ? new Intl.DateTimeFormat(locale, { day: '2-digit' }).format(date) : '—',
-    month: validDate ? new Intl.DateTimeFormat(locale, { month: 'short' }).format(date).replace('.', '').toUpperCase() : '',
-    title: event.name || (locale === 'pt-PT' ? 'Jogo aberto' : 'Open game'),
-    meta: [event.level || event.divisionName, validDate ? new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(date) : ''].filter(Boolean).join(' · '),
-    spots: event.maxPlayers == null ? '' : `${number(event.playerCount)} / ${number(event.maxPlayers)}`,
-    tone: 'lime',
-    appUrl: event.appUrl || 'https://opencourthub.com'
-  };
 }
 
 function normalizeRanking(entry) {

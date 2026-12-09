@@ -2,6 +2,14 @@
 
 Static Vite website for the Tiebreakers social padel community. The presentation is useful without credentials and links players to OpenCourtHub for live registration and authenticated flows.
 
+## Content and assets
+
+- Portuguese format name: **sobe e desce quebra de duplas**. Keep the English format name only in English content. This applies to visible copy, search metadata, rules and displayed competition labels.
+- Partner logos are curated local assets, independent of the community API. Await the approved logo for each club: Masters Premium Padel, Grand Indoor Padel, One Padel Club and Dream Padel Center. Prefer original SVG or transparent high-resolution PNG, with any supplied brand-use requirements.
+- A tournament photo gallery has not yet been enabled. Use selected photos approved for public website use, with captions and alt text. The API supports published gallery images through `/gallery`; avoid treating every API image or existing social post as automatic publication approval.
+
+The updated public competitions contract includes eligible public-group MIXs by default; no additional key or query parameter is required. Cards display `groupName`, `location` and `competitionFormat` alongside the API registration link. See the backend's `docs/features/api-keys.md` and partner API reference for optional `group`, `hosted` and other filters. An empty response stays an empty state; it is not replaced with sample competitions when live API access is enabled.
+
 ## Local development
 
 ```bash
