@@ -1,5 +1,5 @@
 const env = import.meta.env ?? {};
-const baseUrl = env.VITE_OCH_PUBLIC_API_BASE || 'https://api.opencourthub.com/api/public/v1';
+const baseUrl = env.VITE_OCH_PUBLIC_API_BASE || 'https://opencourthub.com/api/public/v1';
 const productionKey = env.VITE_OCH_PROD_PUBLISHABLE_KEY || env.VITE_OCH_PUBLISHABLE_KEY || '';
 const developmentKey = env.VITE_OCH_DEV_PUBLISHABLE_KEY || env.VITE_OCH_PUBLISHABLE_KEY || '';
 const isProductionHost = ['tiebreakers.pt', 'www.tiebreakers.pt'].includes(location.hostname);
